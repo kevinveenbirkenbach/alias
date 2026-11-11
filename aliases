@@ -131,6 +131,7 @@ alias m='make' # make
 alias nmr='sudo systemctl restart NetworkManager' # network manager restart
 alias n='__n(){ nohup nautilus "${1:-$PWD}" >/dev/null 2>&1 & disown; }; __n' # Executes nautilus to explore the (current) directory
 alias o="ao; co" # Publish aliases and config (Omega)
+alias operator='python3 /home/kevinveenbirkenbach/.claude/skills/kvb-org-operator/scripts/operator.py run' # operator execution queue
 alias pa='p pull alias' # pull alliases
 alias pbd='p branch drop' # Drop pkgmgr branch
 alias pbo='p branch open' # Open new branch
@@ -151,6 +152,7 @@ alias prp='pr patch' # Release patch version
 alias pr='p release' # pkgmgr release
 alias psa='p status --all ' # Show status off all repos
 alias pt='p terminal' # Open pkgmgr terminal
+alias queue='python3 /home/kevinveenbirkenbach/.agents/skills/kvb-org-queue/scripts/queue.py list' # shows the agent queue
 alias rgtxt='__rgtxt(){ q="$1"; d="$(dp "$(atmp)/files")"; f="$d/$(zulu).txt"; rg -l -0 "$q" | xargs -0 awk '\''FNR==1{print "\n===== FILE: " FILENAME " =====\n"}{print}'\'' > "$f"; printf "%s\n" "$f"; }; __rgtxt' # Dump all files matching regex $1 into one txt file
 alias ring='paplay /usr/share/sounds/freedesktop/stereo/complete.oga' # Play notification sound
 alias ru='ruff check . --fix && ruff format .' # autoformat everythinbg with ruff
