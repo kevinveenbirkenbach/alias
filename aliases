@@ -123,6 +123,7 @@ alias gizo='gido && gico && gipo' # show diff, xcopy and commit push
 alias gra='gi rebase --abort' # git rebase --abort
 alias indepo='__indepo(){ local host="$1"; shift; infinito deploy dedicated ~/Repositories/git.veen.world/kevinveenbirkenbach/computer-inventory/servers.yml --limit "$host" --password-file ~/Repositories/git.veen.world/kevinveenbirkenbach/computer-inventory/.pass/"$host".txt "$@"; }; __indepo' # Deploy dedicated host $1 from computer-inventory
 alias i='p config init' # Executes 'pkgmgr config init'
+alias liminstall='pkgmgr install lim && sudo pacman -S --needed torsocks python-yaml' # Install lim plus the tools its Tor remote unlock needs
 alias lint='ru; cs' # Lint and fix all code
 alias lrange='__lrange(){ awk -v f="$1" -v t="$2" '\''$0~f{p=1}p;$0~t{p=0}'\'' "$3"; }; __lrange' # Filter log https://chatgpt.com/share/69761151-6910-800f-8f2a-17ea32308f75
 alias l='__tlog(){ local cmd="${aliases[$1]:-$1}"; local logfile="${2:-$(alf)}"; eval "$cmd" 2>&1 | tee "$logfile"; }; __tlog' # l <alias|cmd> [logfile]
@@ -168,6 +169,7 @@ alias tint='m test-integration' # Execute integration test
 alias t='p terminal' # Open pkgmgr terminal
 alias tunit='m test-unit' # make test-unit
 alias u='i && sudo pacman -Syyu && cosy && au' # Initialize + system upgrade + full repo sync + reload aliases in current shell
+alias walleopen='sudo systemctl start tor && torsocks ssh -o HostKeyAlias=boot.walle -o UserKnownHostsFile="$HOME/.config/lim/known_hosts" -o StrictHostKeyChecking=yes -t root@m7rchcbwn7pb5pgy7by75mxjslgb2wk7q27yvjjlb4zigk4vkas2omid.onion cryptroot-unlock' # Unlock the LUKS root of WALL-E over Tor, same host key pinning as lim remote-unlock
 alias xc='xclip -selection clipboard' # Copy stdin to clipboard
 alias xs='__xs(){ eval "$*" | tee >(xc >/dev/null) | less -R; }; __xs' # Show unformated
 alias zc='__zc(){ local z="${1:-$(azf)}"; if [ -e "$z" ]; then printf "Overwrite %s (Enter=ok, Ctrl+C=abort) " "$z"; enter; fi; rm -f -- "$z"; zip -vr "$z" *; }; __zc' # zip cwd (no dotfiles)
